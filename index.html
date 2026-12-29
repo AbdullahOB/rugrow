@@ -1,11 +1,46 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rugrow support</title>
-<style>body{font:17px/1.6 system-ui,sans-serif;color:#17302f;background:#f8f4ea;margin:0;padding:40px 20px}main{max-width:660px;margin:auto}h1{font-size:32px;line-height:1.2}h2{font-size:20px;margin-top:32px}a{color:#8f2f22}</style></head><body><main>
-<h1>Rugrow support</h1><p>Rugrow is a puzzle game where every line you clear is woven into a rug you keep.</p>
-<h2>Get help</h2><p>Email <a href="mailto:abdullahobeid2@gmail.com">abdullahobeid2@gmail.com</a> with your phone model and what happened.</p>
-<h2>Common questions</h2>
-<p><strong>Where are my rugs saved?</strong><br>On your device. Deleting the app deletes them.</p>
-<p><strong>What are tangled tiles?</strong><br>They stay on the loom the first time you clear a line through them. Clear a second line to remove them.</p>
-<p><strong>How do I turn off sound, music or vibration?</strong><br>Tap the gear on the home screen, or pause during a game.</p>
-<p><a href="privacy.html">Privacy policy</a></p>
-</main></body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rugrow: a puzzle game that weaves you a rug</title>
+<meta name="description" content="Clear a line and it becomes the next row of your rug. A cosy puzzle game for iPhone and iPad with daily challenges and world rankings.">
+<meta property="og:title" content="Rugrow"><meta property="og:description" content="Clear a line. Weave a row. Keep the rug."><meta property="og:image" content="https://abdullahob.github.io/rugrow/share.png"><meta property="og:url" content="https://abdullahob.github.io/rugrow/">
+<meta name="theme-color" content="#152e2d"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><link rel="preload" href="BagelFatOne.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css"></head><body>
+<header class="wrap top"><a class="brand" href="./"><img src="icon.png" alt="">Rugrow</a><nav><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav></header>
+<main>
+<section class="wrap hero">
+<div><h1>Clear a line.<br>Weave a row.</h1><p class="lead">A cosy puzzle where every game leaves you with a rug of your own.</p><div class="soon">Coming soon to iPhone and iPad</div></div>
+<div><div class="loom"><canvas id="rug" width="1024" height="960" role="img" aria-label="A rug being woven, one patterned row at a time"></canvas></div><button class="weave" id="go" type="button">Weave a row</button><p class="count" id="count" aria-live="polite">Go on, start your rug.</p></div>
+</section>
+<section class="band red"><div class="wrap row"><div class="words"><h2>Your moves become the pattern</h2><p>Drag woollen patches onto the loom. Fill a row or a column and those exact tiles fly up into your rug. When the loom is full, the rug comes off, gets a name and hangs in your collection.</p></div><div class="phone"><img src="weave.webp" width="640" height="1391" loading="lazy" alt="Two lines clearing at once and flying up into the rug"></div></div></section>
+<section class="band blue"><div class="wrap row flip"><div class="words"><h2>Pick threads, bend the rules</h2><p>Finish a panel and choose one of three threads. Score more for diamonds, for columns, for two lines at once. With 18 threads to combine, no two rugs play the same.</p></div><div class="phone"><img src="draft.webp" width="640" height="1391" loading="lazy" alt="Choosing one of three threads after finishing a panel"></div></div></section>
+<section class="band brown"><div class="wrap row"><div class="words"><h2>Something new every day</h2><p>One daily rug, with the same starting patches for the whole world, and three fresh challenges. Keep your streak, earn spools for new dyes, and see where you rank.</p><ul class="goals"><li>Weave 50 diamond tiles <b>+20</b></li><li>Finish the daily rug <b>+35</b></li><li>Weave 130 lines <b>+60</b></li></ul></div><div class="phone"><img src="home.webp" width="640" height="1387" loading="lazy" alt="Home screen with today's daily rug and three challenges"></div></div></section>
+<section class="wrap facts"><div><h3>No timer</h3><p>Think as long as you like.</p></div><div><h3>One thumb</h3><p>Everything is a single drag.</p></div><div><h3>Plays offline</h3><p>On a plane, on the metro, anywhere.</p></div><div><h3>Easy to read</h3><p>Every colour also has its own pattern.</p></div></section>
+</main>
+<footer><div class="wrap"><span>Rugrow</span><a href="support.html">Support</a><a href="privacy.html">Privacy policy</a></div></footer>
+<script>
+(()=>{
+const c=document.getElementById("rug"),x=c.getContext("2d"),btn=document.getElementById("go"),note=document.getElementById("count");
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches,CELL=60,LEFT=(1024-CELL*16)/2,FELL=900;
+const wool=new Image();let rows=[],mine=0,slide=0,drop=1,last=0,raf=0;
+const pick=n=>Math.floor(Math.random()*n);
+function line(){const r=[];while(r.length<8){const m=pick(5),n=1+pick(4);for(let i=0;i<n&&r.length<8;i++)r.push(m)}return r}
+function draw(){
+ x.fillStyle="#0b2220";x.fillRect(0,0,1024,960);
+ x.fillStyle="rgba(241,230,204,.3)";for(let i=0;i<=32;i++)x.fillRect(LEFT+i*CELL/2-1.5,0,3,960);
+ for(let k=0;k<rows.length;k++){const y=FELL-(rows.length-k)*CELL+slide*CELL;if(y<-CELL)continue;
+  const newest=k===rows.length-1;
+  for(let i=0;i<16;i++){const m=rows[k][i<8?i:15-i];let o=0,a=1;
+   if(newest&&drop<1){const t=Math.min(1,Math.max(0,drop*1.6-Math.abs(i-7.5)*.075));o=(1-t)*(1-t)*70;a=t}
+   x.globalAlpha=a;x.drawImage(wool,m*64,0,64,64,LEFT+i*CELL,y+o,CELL+.5,CELL+.5)}
+  x.globalAlpha=1}
+}
+function tick(t){const d=Math.min(.05,(t-last)/1000||0);last=t;slide=Math.max(0,slide-d*5);drop=Math.min(1,drop+d*2.4);draw();raf=slide>0||drop<1?requestAnimationFrame(tick):0}
+function weave(byHand){rows.push(line());if(rows.length>18)rows.shift();
+ if(byHand){mine++;note.textContent=mine===1?"Your first row.":mine+" rows woven. In the game, you earn them."}
+ if(calm){slide=0;drop=1;draw();return}
+ slide=1;drop=0;last=performance.now();if(!raf)raf=requestAnimationFrame(tick)}
+wool.onload=()=>{for(let i=0;i<7;i++)rows.push(line());draw();
+ btn.onclick=()=>weave(true);c.onclick=()=>weave(true);
+ if(!calm){let n=0;const id=setInterval(()=>{if(mine||++n>4)return clearInterval(id);weave(false)},1100)}};
+wool.src="wool.png";
+})();
+</script></body></html>
