@@ -34,7 +34,7 @@ a{color:inherit}
 .words p{margin-top:20px;max-width:42ch;font-size:20px}
 .phone{justify-self:center;width:min(310px,78vw);border:9px solid #0b1716;border-radius:42px;overflow:hidden;box-shadow:0 24px 50px #0007;background:#0b1716}
 .phone img{display:block;width:100%;height:auto;border-radius:32px}
-.red{background:var(--madder)}.blue{background:var(--indigo)}.brown{background:#6d4527}
+.red{background:var(--madder)}.gold{background:#76510f}.blue{background:var(--indigo)}.brown{background:#6d4527}
 .goals{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px;max-width:430px}
 .goals li{display:flex;justify-content:space-between;gap:16px;background:#0002;border-radius:16px;padding:14px 20px}
 .goals b{color:var(--saffron);font-weight:700}
